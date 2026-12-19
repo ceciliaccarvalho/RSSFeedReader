@@ -77,15 +77,24 @@ specs/001-subscription-list/
 backend/
 ├── RSSFeedReader.Api/
 │   ├── Data/
+│   │   ├── DatabasePathProvider.cs
 │   │   └── SubscriptionDbContext.cs
 │   ├── Models/
 │   │   └── Subscription.cs
+│   ├── Dtos/
+│   │   ├── AddSubscriptionRequest.cs
+│   │   └── SubscriptionResponse.cs
+│   ├── Services/
+│   │   └── SubscriptionService.cs
 │   ├── Controllers/
 │   │   └── SubscriptionsController.cs
 │   ├── Migrations/
 │   └── Program.cs
 └── RSSFeedReader.Api.Tests/
     ├── Integration/
+    │   ├── SubscriptionApiFactory.cs
+    │   ├── SubscriptionsGetTests.cs
+    │   └── SubscriptionsPostTests.cs
     └── Unit/
 
 frontend/
