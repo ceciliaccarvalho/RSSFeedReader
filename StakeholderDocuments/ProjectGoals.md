@@ -14,8 +14,9 @@ The MVP includes only:
 
 - Adding a feed subscription by URL
 - Displaying the list of subscriptions in the UI
+- Retaining subscriptions locally between application restarts
 
-All other features (fetching feeds, displaying items, persistence, removing subscriptions, etc.) are deferred to Extended-MVP or post-MVP.
+All other features (fetching feeds, displaying items, removing subscriptions, etc.) are deferred to Extended-MVP or post-MVP.
 
 ## Delivery approach
 
@@ -23,12 +24,13 @@ The focus is on rapid development of the MVP feature. Build the minimal function
 
 - Add a subscription by URL
 - Display the list of subscriptions
+- Preserve subscriptions between application restarts using a local SQLite database
 
 To keep development fast:
 
 - No feed fetching or parsing needed for MVP
 - No validation of feed URLs (assume user provides valid URLs)
-- Store subscriptions in memory only (simplest approach)
+- Store subscriptions in SQLite locally; do not require a separate database server
 - Keep the UI simple and functional rather than polished
 
 ## What "MVP working" means
@@ -37,8 +39,10 @@ The MVP is complete when:
 
 1. A user can add a feed subscription by pasting a URL
 2. The UI displays the updated list of subscriptions
+3. Added subscriptions remain available after restarting the application
 
-No actual feed fetching, parsing, or item display is required for MVP.
+No actual feed fetching, parsing, or item display is required for MVP. SQL Server LocalDB is
+not used; the local database must work on Windows, macOS, and Linux.
 
 ## Extended-MVP (next phase)
 
@@ -63,7 +67,7 @@ Before testing the MVP, verify:
 
 Once the Extended-MVP is working (subscription management + feed fetching + item display), these features could be added:
 
-- **Persistence**: Save subscriptions and items between sessions (requires database implementation)
+- **Feed item persistence**: Save fetched items between sessions
 - **Remove subscriptions**: Allow users to delete feeds they no longer want
 - **Background polling**: Automatically refresh feeds on a schedule
 - **Better error handling**: Show detailed error messages for different failure scenarios
@@ -73,7 +77,7 @@ Once the Extended-MVP is working (subscription management + feed fetching + item
 
 ## Technology selection note
 
-While this MVP is intentionally simple, the technology choices (ASP.NET Core + Blazor) should support future production-ready features without requiring a complete rewrite. The architecture allows for adding persistence, background operations, and enhanced UI capabilities as needed.
+While this MVP is intentionally simple, the technology choices (ASP.NET Core + Blazor) should support future production-ready features without requiring a complete rewrite. The architecture allows for adding feed fetching, feed item persistence, background operations, and enhanced UI capabilities as needed.
 
 ## How this document fits with the others
 

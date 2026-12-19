@@ -33,10 +33,10 @@ list without configuring or starting any additional feed-reading capability.
 ### User Story 2 - View the Subscription List (Priority: P1)
 
 A single local user opens or revisits the application and sees all subscriptions that were
-added during the current application session.
+previously added, including after the application has been restarted.
 
-**Why this priority**: Users must be able to verify their subscriptions and the application
-must demonstrate that its in-memory state is reflected in the interface.
+**Why this priority**: Users must be able to verify their subscriptions and rely on the
+subscription list remaining available between application sessions.
 
 **Independent Test**: The user can add one or more URLs and confirm that the complete list
 is displayed in the application.
@@ -44,9 +44,13 @@ is displayed in the application.
 **Acceptance Scenarios**:
 
 1. **Given** subscriptions have been added, **When** the user views the subscription list,
-   **Then** every subscription added during the current session is shown.
+   **Then** every previously saved subscription is shown, including subscriptions from
+   earlier application sessions.
 2. **Given** no subscriptions have been added, **When** the user opens the subscription
    view, **Then** the view clearly indicates that the list is empty.
+3. **Given** subscriptions were added before the application was closed, **When** the user
+   restarts the application and opens the subscription list, **Then** those subscriptions
+   are still shown.
 
 ---
 
@@ -56,8 +60,8 @@ is displayed in the application.
   prompted to enter a feed URL.
 - When the user submits the same feed URL more than once, the subscription is not duplicated
   and the user receives a clear confirmation or duplicate indication.
-- When the application closes or is restarted, in-memory subscriptions are no longer
-  available because persistence is intentionally excluded.
+- When the application closes or is restarted, previously added subscriptions remain
+  available.
 - When a feed URL is entered, the application does not fetch, parse, validate feed content,
   or require the feed to be currently reachable.
 
@@ -66,26 +70,26 @@ is displayed in the application.
 ### Functional Requirements
 
 - **FR-001**: System MUST allow a user to enter a feed URL as text.
-- **FR-002**: System MUST allow the user to add the entered URL to a session-based
-  subscription list.
+- **FR-002**: System MUST allow the user to add the entered URL to the subscription list and
+  retain it across application restarts.
 - **FR-003**: System MUST immediately show the updated subscription list after an addition.
-- **FR-004**: System MUST display all subscriptions added during the current application
-  session.
+- **FR-004**: System MUST display all subscriptions previously added, including those from
+  earlier application sessions.
 - **FR-005**: System MUST show an empty-list state when no subscriptions exist.
 - **FR-006**: System MUST reject an empty submitted value and leave the existing list unchanged.
 - **FR-007**: System MUST prevent duplicate subscriptions while preserving the existing list.
 - **FR-008**: System MUST NOT fetch feed content, parse RSS or Atom, or display feed items.
-- **FR-009**: System MUST NOT require persistent storage or remove, edit, import, or export
-  subscriptions.
+- **FR-009**: System MUST persist subscriptions between application sessions and MUST NOT
+  provide subscription removal, editing, import, or export.
 - **FR-010**: System MUST operate on Windows, macOS, and Linux environments supported for
   local use.
 
 ### Key Entities *(include if feature involves data)*
 
-- **Subscription**: A feed URL submitted by the user and retained only for the current
-  application session.
-- **Subscription List**: The ordered collection of unique subscriptions currently retained
-  in memory.
+- **Subscription**: A feed URL submitted by the user and persisted locally across
+  application restarts.
+- **Subscription List**: The ordered collection of unique subscriptions retained in the
+  local database.
 
 ## Success Criteria *(mandatory)*
 
@@ -103,13 +107,15 @@ is displayed in the application.
   operating systems without application restart or external setup.
 - **SC-006**: The MVP delivers the complete add-and-view workflow while making no network
   requests to feed sources.
+- **SC-007**: 100 percent of subscriptions added before closing the application remain
+  visible after it is restarted.
 
 ## Assumptions
 
 - The application is for one local user and does not require accounts or permissions.
 - The MVP assumes submitted text represents a feed URL; the MVP does not validate whether
   the URL contains a reachable RSS or Atom feed.
-- Subscription state lasts only until the application closes or restarts.
+- Subscription state is retained locally between application restarts.
 - The list is kept simple and can display URLs in plain text.
-- Persistence, feed refresh, feed item display, removal, sorting, search, organization,
-  synchronization, notifications, and other enhancements are out of scope.
+- Feed refresh, feed item display, removal, sorting, search, organization, synchronization,
+  notifications, and other enhancements are out of scope.

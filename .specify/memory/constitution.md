@@ -1,10 +1,10 @@
 <!--
 Sync Impact Report:
-- Version change: unversioned template -> 1.0.0
-- Modified principles: none (all template principles replaced for the first concretely governed version)
-- Added sections: Security and Technology Constraints; Development Workflow and Quality Gates
+- Version change: 1.0.0 -> 2.0.0
+- Modified principles: I. MVP Scope and Incremental Delivery (in-memory state replaced with local SQLite persistence)
+- Added sections: none
 - Removed sections: none
-- Follow-up TODOs: none
+- Follow-up TODOs: none; approved MVP persistence scope change
 -->
 
 # RSS Feed Reader Constitution
@@ -13,15 +13,16 @@ Sync Impact Report:
 
 ### I. MVP Scope and Incremental Delivery
 
-Deliver only the behavior required by the MVP: add a feed subscription by URL and display
-the subscription list. MVP subscriptions MUST remain in memory, and implementation MUST NOT
-add feed fetching, parsing, persistence, removal, or other post-MVP features without an
-approved scope change. Each implementation phase MUST leave the application buildable and
-usable for the MVP workflow; future enhancements MUST be isolated so they do not require
-rewriting the subscription management foundation.
+Deliver only the behavior required by the MVP: add a feed subscription by URL, display the
+subscription list, and retain subscriptions locally between application sessions. The MVP
+MUST use SQLite for subscription persistence and MUST NOT add feed fetching, parsing,
+removal, or other post-MVP features without an approved scope change. Each implementation
+phase MUST leave the application buildable and usable for the MVP workflow; future
+enhancements MUST be isolated so they do not require rewriting the subscription management
+foundation.
 
-**Rationale:** This project is a proof of concept, and strict scope control is the clearest
-way to keep development fast and avoid incomplete complexity.
+**Rationale:** This project is a proof of concept, and a single local SQLite database meets
+the approved persistence need without introducing a server database or unrelated features.
 
 ### II. Security by Default
 
@@ -45,8 +46,8 @@ Business rules MUST be isolated from UI components and HTTP plumbing, and shared
 have a demonstrated reuse benefit. Changes MUST follow existing project structure and naming
 conventions rather than introducing parallel patterns.
 
-**Rationale:** Clear boundaries support the documented incremental path from in-memory MVP
-storage to persistence and feed processing without a rewrite.
+**Rationale:** Clear boundaries support the documented path from local subscription
+persistence to future feed processing without a rewrite.
 
 ### IV. Test and Verification Discipline
 
@@ -76,10 +77,11 @@ across local platforms and future phases.
 ## Security and Technology Constraints
 
 The project MUST use ASP.NET Core Web API and Blazor WebAssembly as the production architecture.
-The MVP MUST use in-memory subscription storage and MUST NOT introduce HTTP feed clients or
-syndication parsing. `System.ServiceModel.Syndication` MAY be added for basic RSS/Atom parsing
-only in the Extended-MVP. EF Core with SQLite MAY be used for persistence only after the
-subscription workflow is complete and a persistence requirement is approved.
+The MVP MUST use SQLite for subscription persistence and MUST NOT introduce HTTP feed clients
+or syndication parsing. `System.ServiceModel.Syndication` MAY be added for basic RSS/Atom
+parsing only in the Extended-MVP. SQL Server LocalDB MUST NOT be used; the local database
+technology MUST run on macOS, Windows, and Linux without a separately managed database
+server.
 
 Backend and frontend ports MUST be coordinated through launch settings and frontend
 configuration, and backend CORS MUST match the actual frontend origin. No credentials,
@@ -108,4 +110,4 @@ PATCH for clarifying or non-semantic refinements. Compliance MUST be verified du
 reviews and implementation review, and unresolved violations MUST be documented with an
 owner and due milestone.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-19 | **Last Amended**: 2026-12-19
+**Version**: 2.0.0 | **Ratified**: 2026-12-19 | **Last Amended**: 2026-12-19

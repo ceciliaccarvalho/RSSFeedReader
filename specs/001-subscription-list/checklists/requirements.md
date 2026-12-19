@@ -31,5 +31,5 @@
 
 ## Notes
 
-- All checklist items pass. The specification preserves the MVP scope and excludes feed
-  fetching, persistence, removal, and other future capabilities.
+- All checklist items pass. The approved MVP includes local subscription persistence and
+  excludes feed fetching, removal, and other future capabilities.

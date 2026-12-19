@@ -12,12 +12,12 @@ Building an RSS feed reader with an **ASP.NET Core Web API** backend and a **Bla
 
 3. **Cross-Platform**: Both ASP.NET Core and Blazor are cross-platform, allowing the application to run on Windows, macOS, and Linux.
 
-4. **Incremental Complexity**: Start with simple subscription management (MVP), then add feed fetching (Extended-MVP), then add persistence and advanced features.
+4. **Incremental Complexity**: Start with subscription management and local SQLite persistence (MVP), then add feed fetching (Extended-MVP) and advanced features.
 
 5. **Future-Ready Architecture**: While the MVP is minimal (just subscription list management), this architecture supports adding:
 
    - Feed fetching and parsing (`System.ServiceModel.Syndication`)
-   - Database persistence (EF Core + SQLite)
+   - Additional database persistence for feed items (EF Core + SQLite)
    - Background processing (`BackgroundService` for polling)
    - Advanced features (read/unread, folders, etc.)
 
@@ -30,7 +30,7 @@ For the MVP (subscription management only):
 **Backend** is responsible for:
 
 - Exposing an API to add subscriptions
-- Storing subscriptions in memory
+- Persisting subscriptions in a local SQLite database
 - Returning the list of subscriptions
 
 **Frontend** is responsible for:
@@ -57,8 +57,9 @@ To deliver the MVP quickly:
 
 **MVP (subscription management only):**
 
-- **Storage**: Use in-memory storage (List<string> or simple model). Subscriptions are lost when the app stops.
-- **No feed operations**: No HTTP client, no parsing library, no feed fetching
+- **Storage**: Use SQLite for subscriptions so they remain available after the app stops.
+  Do not require SQL Server LocalDB or a separately managed database server.
+- **No feed operations**: No HTTP client for feed sources, no parsing library, no feed fetching
 - **Focus**: Basic UI and API communication (add subscription, get subscriptions list)
 
 **Extended-MVP (add feed fetching):**
@@ -184,7 +185,8 @@ The backend API and frontend UI run on separate localhost ports. **Port consiste
 
 When ready to extend beyond the basic demonstration, this architecture supports:
 
-- **Database persistence**: Add EF Core + SQLite for storing subscriptions and items between sessions
+- **Additional database persistence**: Extend the SQLite data model for feed items between
+  sessions
 - **Background polling**: Implement `BackgroundService` to automatically refresh feeds on a schedule
 - **HTML sanitization**: Add `HtmlSanitizer` library to safely display rich content from feeds
 - **Website-to-feed discovery**: Use `HtmlAgilityPack` to find feed URLs from website links
@@ -196,8 +198,8 @@ When ready to extend beyond the basic demonstration, this architecture supports:
 
 ASP.NET Core Web API with Blazor WebAssembly provides a straightforward path to building the RSS feed reader incrementally:
 
-- **MVP**: Subscription management only (add + list) - extremely simple, no feed operations
-- **Extended-MVP**: Add feed fetching and item display - still simple with in-memory storage and manual refresh
-- **Future**: Add persistence, background processing, and advanced features
+- **MVP**: Subscription management only (add + list) with local SQLite persistence - no feed operations
+- **Extended-MVP**: Add feed fetching and item display - still simple with SQLite storage and manual refresh
+- **Future**: Add feed item persistence, background processing, and advanced features
 
 The architecture is intentionally minimal to enable fast development, while the technology choices support adding production-ready features later without requiring a complete rewrite.
