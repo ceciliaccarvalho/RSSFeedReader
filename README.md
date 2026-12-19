@@ -4,6 +4,8 @@ MVP de um leitor de feeds RSS, criado para estudar **spec-driven development (SD
 
 O objetivo deste repositório é **aprender o método**: partir de requisitos de um cliente fictício e passar por constituição, especificação, plano e tarefas até chegar a um app funcionando.
 
+[Lista de assinaturas](docs/assinaturas.png) 
+
 ## Origem
 
 Segui o laboratório [Develop a greenfield application using GitHub Spec Kit](https://microsoftlearning.github.io/mslearn-github-copilot-dev/Instructions/Labs/LAB_AK_13_get-started-spec-driven-development.html), da Microsoft Learn. Os documentos do cliente fictício vêm do material do lab.
