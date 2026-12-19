@@ -4,7 +4,7 @@ MVP de um leitor de feeds RSS, criado para estudar **spec-driven development (SD
 
 O objetivo deste repositório é **aprender o método**: partir de requisitos de um cliente fictício e passar por constituição, especificação, plano e tarefas até chegar a um app funcionando.
 
-[Lista de assinaturas](docs/assinaturas.png) 
+![Lista de assinaturas](docs/assinaturas.png) 
 
 ## Origem
 
