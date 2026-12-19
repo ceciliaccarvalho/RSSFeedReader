@@ -10,10 +10,6 @@ O objetivo deste repositório é **aprender o método**: partir de requisitos de
 
 Segui o laboratório [Develop a greenfield application using GitHub Spec Kit](https://microsoftlearning.github.io/mslearn-github-copilot-dev/Instructions/Labs/LAB_AK_13_get-started-spec-driven-development.html), da Microsoft Learn. Os documentos do cliente fictício vêm do material do lab.
 
-## Meu papel
-
-O código e os documentos foram gerados pelo GitHub Copilot. Eu conduzi o fluxo, **li e avaliei o que a IA produziu em cada etapa** e testei o app no navegador, para entender como o método funciona.
-
 ## O que o app faz
 
 - Adiciona uma assinatura a partir da URL de um feed.
