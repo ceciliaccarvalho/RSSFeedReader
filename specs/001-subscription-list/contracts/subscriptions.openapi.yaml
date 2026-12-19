@@ -31,11 +31,6 @@ paths:
       responses:
         "201":
           description: Subscription created.
-          headers:
-            Location:
-              description: URL of the created subscription resource.
-              schema:
-                type: string
           content:
             application/json:
               schema:

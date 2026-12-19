@@ -1,0 +1,114 @@
+@page "/"
+@using RSSFeedReader.UI.Models
+@using RSSFeedReader.UI.Services
+@inject SubscriptionApiClient ApiClient
+
+<PageTitle>Subscriptions</PageTitle>
+
+<h1>Subscriptions</h1>
+
+<form class="mb-3" @onsubmit="AddSubscriptionAsync" @onsubmit:preventDefault>
+    <label class="form-label" for="feed-url">Feed URL</label>
+    <div class="input-group">
+        <input id="feed-url"
+               class="form-control"
+               type="text"
+               @bind="feedUrl"
+               @bind:event="oninput" />
+        <button class="btn btn-primary"
+                type="submit"
+                disabled="@(isSubmitting || isLoading)">Add subscription</button>
+    </div>
+</form>
+
+@if (isLoading)
+{
+    <p>Loading subscriptions...</p>
+}
+else
+{
+    @if (hasError)
+    {
+        <p class="text-danger" role="alert">@statusMessage</p>
+    }
+    else if (statusMessage is not null)
+    {
+        <p role="status">@statusMessage</p>
+    }
+
+    @if (!hasError && subscriptions.Count == 0)
+    {
+        <p>No subscriptions yet. Add a feed URL above.</p>
+    }
+    else if (!hasError)
+    {
+        <ul class="list-group" aria-label="Subscriptions">
+            @foreach (var subscription in subscriptions)
+            {
+                <li class="list-group-item" @key="subscription.Id">@subscription.Url</li>
+            }
+        </ul>
+    }
+}
+
+@code {
+    private readonly List<SubscriptionDto> subscriptions = [];
+    private string feedUrl = string.Empty;
+    private string? statusMessage;
+    private bool hasError;
+    private bool isLoading = true;
+    private bool isSubmitting;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            subscriptions.AddRange(await ApiClient.GetAllAsync());
+        }
+        catch (HttpRequestException)
+        {
+            statusMessage = "The subscription list could not be loaded. Try again.";
+            hasError = true;
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private async Task AddSubscriptionAsync()
+    {
+        statusMessage = null;
+        hasError = false;
+
+        if (string.IsNullOrWhiteSpace(feedUrl))
+        {
+            statusMessage = "Enter a feed URL.";
+            hasError = true;
+            return;
+        }
+
+        isSubmitting = true;
+        try
+        {
+            var subscription = await ApiClient.AddAsync(feedUrl);
+            subscriptions.Add(subscription);
+            feedUrl = string.Empty;
+            statusMessage = "Subscription added.";
+        }
+        catch (SubscriptionApiException exception)
+        {
+            statusMessage = exception.Message;
+            hasError = true;
+        }
+        catch (HttpRequestException)
+        {
+            statusMessage = "The subscription service could not be reached. Try again.";
+            hasError = true;
+        }
+        finally
+        {
+            isSubmitting = false;
+        }
+    }
+}

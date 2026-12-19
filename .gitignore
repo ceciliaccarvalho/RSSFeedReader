@@ -1,0 +1,31 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Tt]est[Rr]esults/
+artifacts/
+coverage/
+
+# .NET and IDE files
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.pdb
+*.cache
+packages/
+
+# Local data and logs
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.log
+.env*
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp

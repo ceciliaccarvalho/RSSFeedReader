@@ -15,10 +15,10 @@ testing of each story.
 
 **Purpose**: Create the solution and project scaffolding described in `plan.md`.
 
-- [ ] T001 Create the `RSSFeedReader.sln` solution file at the repository root.
-- [ ] T002 [P] Create the .NET 11 API and xUnit test projects at `backend/RSSFeedReader.Api/RSSFeedReader.Api.csproj` and `backend/RSSFeedReader.Api.Tests/RSSFeedReader.Api.Tests.csproj`.
-- [ ] T003 [P] Create the .NET 11 Blazor WebAssembly project at `frontend/RSSFeedReader.UI/RSSFeedReader.UI.csproj`.
-- [ ] T004 Add the API, API test, and UI projects to `RSSFeedReader.sln` and add the API project reference to `backend/RSSFeedReader.Api.Tests/RSSFeedReader.Api.Tests.csproj`.
+- [X] T001 Create the `RSSFeedReader.sln` solution file at the repository root.
+- [X] T002 [P] Create the .NET 11 API and xUnit test projects at `backend/RSSFeedReader.Api/RSSFeedReader.Api.csproj` and `backend/RSSFeedReader.Api.Tests/RSSFeedReader.Api.Tests.csproj`.
+- [X] T003 [P] Create the .NET 11 Blazor WebAssembly project at `frontend/RSSFeedReader.UI/RSSFeedReader.UI.csproj`.
+- [X] T004 Add the API, API test, and UI projects to `RSSFeedReader.sln` and add the API project reference to `backend/RSSFeedReader.Api.Tests/RSSFeedReader.Api.Tests.csproj`.
 
 ---
 
@@ -28,12 +28,12 @@ testing of each story.
 
 **⚠️ CRITICAL**: Complete this phase before implementing either user story.
 
-- [ ] T005 [P] Remove Blazor template demo pages `Home.razor`, `Counter.razor`, and `Weather.razor` from `frontend/RSSFeedReader.UI/Pages/`, remove their links from `frontend/RSSFeedReader.UI/Layout/NavMenu.razor`, and remove any generated WeatherForecast API sample files under `backend/RSSFeedReader.Api/`.
-- [ ] T006 [P] Add `Microsoft.EntityFrameworkCore.Sqlite`, `Microsoft.EntityFrameworkCore.Design`, and the matching .NET 11 `dotnet-ef` tool manifest in `backend/RSSFeedReader.Api/RSSFeedReader.Api.csproj` and `.config/dotnet-tools.json`.
-- [ ] T007 Implement `Subscription.Id` and `Subscription.Url` as specified in [data-model.md](data-model.md#subscription) in `backend/RSSFeedReader.Api/Models/Subscription.cs` and map them in `backend/RSSFeedReader.Api/Data/SubscriptionDbContext.cs`.
-- [ ] T008 Implement the configurable per-user SQLite database path in `backend/RSSFeedReader.Api/Data/DatabasePathProvider.cs`, register the context and apply migrations at API startup in `backend/RSSFeedReader.Api/Program.cs`, and create the initial schema migration under `backend/RSSFeedReader.Api/Migrations/`.
-- [ ] T009 Configure API CORS to allow only configured frontend origins in `backend/RSSFeedReader.Api/Program.cs` and `backend/RSSFeedReader.Api/appsettings.Development.json`; align backend and frontend launch URLs in their `Properties/launchSettings.json` files and set the API base URL in `frontend/RSSFeedReader.UI/wwwroot/appsettings.json`.
-- [ ] T010 Create `SubscriptionApiFactory` in `backend/RSSFeedReader.Api.Tests/Integration/SubscriptionApiFactory.cs` to configure an isolated SQLite database path and support API host creation for integration tests.
+- [X] T005 [P] Remove Blazor template demo pages `Home.razor`, `Counter.razor`, and `Weather.razor` from `frontend/RSSFeedReader.UI/Pages/`, remove their links from `frontend/RSSFeedReader.UI/Layout/NavMenu.razor`, and remove generated WeatherForecast API and placeholder test files under `backend/RSSFeedReader.Api/` and `backend/RSSFeedReader.Api.Tests/`.
+- [X] T006 [P] Add `Microsoft.EntityFrameworkCore.Sqlite`, `Microsoft.EntityFrameworkCore.Design`, and the matching .NET 11 `dotnet-ef` tool manifest in `backend/RSSFeedReader.Api/RSSFeedReader.Api.csproj` and `.config/dotnet-tools.json`.
+- [X] T007 Implement `Subscription.Id` and `Subscription.Url` as specified in [data-model.md](data-model.md#subscription) in `backend/RSSFeedReader.Api/Models/Subscription.cs` and map them in `backend/RSSFeedReader.Api/Data/SubscriptionDbContext.cs`.
+- [X] T008 Implement the configurable per-user SQLite database path in `backend/RSSFeedReader.Api/Data/DatabasePathProvider.cs`, register the context and apply migrations at API startup in `backend/RSSFeedReader.Api/Program.cs`, and create the initial schema migration under `backend/RSSFeedReader.Api/Migrations/`.
+- [X] T009 Configure API CORS to allow only configured frontend origins in `backend/RSSFeedReader.Api/Program.cs` and `backend/RSSFeedReader.Api/appsettings.Development.json`; align backend and frontend launch URLs in their `Properties/launchSettings.json` files and set the API base URL in `frontend/RSSFeedReader.UI/wwwroot/appsettings.json`.
+- [X] T010 Add `Microsoft.AspNetCore.Mvc.Testing` and create `SubscriptionApiFactory` in `backend/RSSFeedReader.Api.Tests/RSSFeedReader.Api.Tests.csproj` and `backend/RSSFeedReader.Api.Tests/Integration/SubscriptionApiFactory.cs` to configure an isolated SQLite database path and support API host creation for integration tests.
 
 **Checkpoint**: Solution builds, SQLite initializes outside the repository, CORS is scoped to
 the configured UI origins, and API tests can use an isolated database.
@@ -51,15 +51,15 @@ show user feedback.
 
 ### Tests for User Story 1
 
-- [ ] T011 [US1] Write API integration tests for `POST /api/subscriptions` returning `201`, rejecting blank input with `400`, and reporting an exact duplicate with `409` in `backend/RSSFeedReader.Api.Tests/Integration/SubscriptionsPostTests.cs`; verify these tests fail before implementation.
+- [X] T011 [US1] Write API integration tests for `POST /api/subscriptions` returning `201`, rejecting blank input with `400`, and reporting an exact duplicate with `409` in `backend/RSSFeedReader.Api.Tests/Integration/SubscriptionsPostTests.cs`; verify these tests fail before implementation.
 
 ### Implementation for User Story 1
 
-- [ ] T012 [US1] Create API request and response DTOs matching `contracts/subscriptions.openapi.yaml` in `backend/RSSFeedReader.Api/Dtos/AddSubscriptionRequest.cs` and `backend/RSSFeedReader.Api/Dtos/SubscriptionResponse.cs`.
-- [ ] T013 [P] [US1] Implement add and duplicate handling for `Subscription.Url` according to [data-model.md](data-model.md#subscription) in `backend/RSSFeedReader.Api/Services/SubscriptionService.cs`.
-- [ ] T014 [P] [US1] Implement `SubscriptionApiClient.AddAsync` for `POST /api/subscriptions` in `frontend/RSSFeedReader.UI/Services/SubscriptionApiClient.cs`.
-- [ ] T015 [US1] Implement `POST /api/subscriptions` with the contract status codes and responses in `backend/RSSFeedReader.Api/Controllers/SubscriptionsController.cs`.
-- [ ] T016 [US1] Implement the add form, immediate list update, and visible empty/duplicate feedback in `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor`.
+- [X] T012 [US1] Create API request and response DTOs matching `contracts/subscriptions.openapi.yaml` in `backend/RSSFeedReader.Api/Dtos/AddSubscriptionRequest.cs` and `backend/RSSFeedReader.Api/Dtos/SubscriptionResponse.cs`.
+- [X] T013 [P] [US1] Implement add and duplicate handling for `Subscription.Url` according to [data-model.md](data-model.md#subscription) in `backend/RSSFeedReader.Api/Services/SubscriptionService.cs`.
+- [X] T014 [P] [US1] Create the frontend request/response DTOs in `frontend/RSSFeedReader.UI/Models/AddSubscriptionRequest.cs` and `frontend/RSSFeedReader.UI/Models/SubscriptionDto.cs`, then implement and register `SubscriptionApiClient.AddAsync` in `frontend/RSSFeedReader.UI/Services/SubscriptionApiClient.cs` and `frontend/RSSFeedReader.UI/Program.cs`.
+- [X] T015 [US1] Register `SubscriptionService` and implement `POST /api/subscriptions` with the contract status codes and responses in `backend/RSSFeedReader.Api/Program.cs` and `backend/RSSFeedReader.Api/Controllers/SubscriptionsController.cs`.
+- [X] T016 [US1] Implement the add form, immediate list update, and visible empty/duplicate feedback in `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor`.
 
 **Checkpoint**: The user can add a URL and see it immediately; the API tests pass and no
 feed-source request is made.
@@ -77,14 +77,14 @@ the subscriptions remain; an empty database produces the empty-list state.
 
 ### Tests for User Story 2
 
-- [ ] T017 [P] [US2] Write API integration tests for `GET /api/subscriptions` returning an empty array, preserving insertion order, and returning file-backed data after API host recreation in `backend/RSSFeedReader.Api.Tests/Integration/SubscriptionsGetTests.cs`; verify these tests fail before implementation.
+- [X] T017 [P] [US2] Write API integration tests for `GET /api/subscriptions` returning an empty array, preserving insertion order, and returning file-backed data after API host recreation in `backend/RSSFeedReader.Api.Tests/Integration/SubscriptionsGetTests.cs`; verify these tests fail before implementation.
 
 ### Implementation for User Story 2
 
-- [ ] T018 [US2] Implement listing in insertion order by `Subscription.Id` according to [data-model.md](data-model.md#subscription) in `backend/RSSFeedReader.Api/Services/SubscriptionService.cs`.
-- [ ] T019 [US2] Implement `GET /api/subscriptions` with the response shape from `contracts/subscriptions.openapi.yaml` in `backend/RSSFeedReader.Api/Controllers/SubscriptionsController.cs`.
-- [ ] T020 [US2] Implement `SubscriptionApiClient.GetAllAsync` for `GET /api/subscriptions` in `frontend/RSSFeedReader.UI/Services/SubscriptionApiClient.cs`.
-- [ ] T021 [US2] Load subscriptions when `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor` opens and render both the saved list and empty-list state.
+- [X] T018 [US2] Implement listing in insertion order by `Subscription.Id` according to [data-model.md](data-model.md#subscription) in `backend/RSSFeedReader.Api/Services/SubscriptionService.cs`.
+- [X] T019 [US2] Implement `GET /api/subscriptions` with the response shape from `contracts/subscriptions.openapi.yaml` in `backend/RSSFeedReader.Api/Controllers/SubscriptionsController.cs`.
+- [X] T020 [US2] Implement `SubscriptionApiClient.GetAllAsync` for `GET /api/subscriptions` in `frontend/RSSFeedReader.UI/Services/SubscriptionApiClient.cs`.
+- [X] T021 [US2] Load subscriptions when `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor` opens and render both the saved list and empty-list state.
 
 **Checkpoint**: The UI reloads saved subscriptions after restart, displays the empty state
 when appropriate, and preserves insertion order.
@@ -95,7 +95,7 @@ when appropriate, and preserves insertion order.
 
 **Purpose**: Verify the full MVP and constitution quality gates.
 
-- [ ] T022 Run the builds, API integration tests, and all add/list, error-feedback, CORS, restart-persistence, route, and no-feed-network checks in `specs/001-subscription-list/quickstart.md`; resolve failures and update that guide if required.
+- [X] T022 Run the builds, API integration tests, and all add/list, error-feedback, CORS, restart-persistence, route, and no-feed-network checks in `specs/001-subscription-list/quickstart.md`; resolve failures and update that guide if required.
 
 ---
 

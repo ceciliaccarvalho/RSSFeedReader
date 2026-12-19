@@ -59,7 +59,7 @@ curl -i -X POST http://localhost:5151/api/subscriptions \
   -d '{"url":"https://example.com/feed.xml"}'
 ```
 
-Expected: `201 Created` with the saved subscription and a `Location` header.
+Expected: `201 Created` with the saved subscription.
 
 Repeat the POST with the same URL. Expected: `409 Conflict`; the list still contains one
 copy. POST an empty or whitespace-only URL. Expected: `400 Bad Request`; the list is

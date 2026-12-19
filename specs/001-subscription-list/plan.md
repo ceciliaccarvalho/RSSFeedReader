@@ -101,6 +101,9 @@ frontend/
 └── RSSFeedReader.UI/
     ├── Pages/
     │   └── Subscriptions.razor
+    ├── Models/
+    │   ├── AddSubscriptionRequest.cs
+    │   └── SubscriptionDto.cs
     ├── Services/
     │   └── SubscriptionApiClient.cs
     ├── Layout/
